@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Pratyasha</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Segoe UI,sans-serif;
+  color:white;
+  overflow:hidden;
+}
+.screen{
+  display:none;
+  text-align:center;
+  width:85%;
+  max-width:700px;
+  animation:fade 1.2s;
+}
+.active{display:block;}
+p{font-size:22px;line-height:1.7;}
+button{
+  margin-top:30px;
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:20px;
+  background:#fff;
+  color:#ff4d6d;
+  cursor:pointer;
+}
+img{
+  max-width:260px;
+  border-radius:20px;
+  margin:20px 0;
+  box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+@keyframes fade{
+  from{opacity:0;transform:scale(0.95);}
+  to{opacity:1;transform:scale(1);}
+}
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen active"><p>🔒 Scan to unlock</p><button onclick="next()">Start</button></div>
+
+<div class="screen"><p>Pratyasha…<br>tum meri zindagi mein sirf aayi nahi,<br>tum roshni ban kar aayi ho.</p><button onclick="next()">Next</button></div>
+
+<div class="screen"><p>Jab sab kuch heavy lagta hai na,<br>tumhari ek smile sab theek kar deti hai.</p><button onclick="next()">Next</button></div>
+
+<div class="screen"><p>Tumhari muskaan mere liye medicine jaisi hai —<br>bina bole kaam kar jaati hai.</p><button onclick="next()">Next</button></div>
+
+<div class="screen"><p>Main perfect nahi hoon,<br>par tum meri life ka sabse khoobsurat part ho.</p><button onclick="next()">Next</button></div>
+
+<div class="screen">
+  <img src="her.jpg">
+  <p>Is chehre ko dekh kar<br>dil apne aap shaant ho jaata hai.</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen"><p>Tumhari simplicity<br>meri duniya ka sabse strong reason hai.</p><button onclick="next()">Next</button></div>
+
+<div class="screen"><p>Tum baat kam karti ho,<br>par tumhari presence bahut kuchh keh jaati hai.</p><button onclick="next()">Next</button></div>
+
+<div class="screen"><p>Aaj jo bhi hoon,<br>usme tumhari thodi si roshni zaroor hai.</p><button onclick="next()">Next</button></div>
+
+<div class="screen"><p>Bas itna hi kehna tha…<br>tum meri zindagi ka<br>sabse soft, sabse sachcha ehsaas ho ❤️</p></div>
+
+<script>
+let s=0;
+const screens=document.querySelectorAll('.screen');
+function next(){
+ screens[s].classList.remove('active');
+ s++;
+ if(s<screens.length){
+  screens[s].classList.add('active');
+  for(let i=0;i<6;i++){
+   let h=document.createElement("div");
+   h.className="heart";
+   h.innerText="❤️";
+   h.style.left=Math.random()*100+"vw";
+   h.style.animationDuration=(3+Math.random()*3)+"s";
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),6000);
+  }
+ }
+}
+const q=new URLSearchParams(window.location.search);
+if(q.get("key")!=="pratyasha"){
+ document.body.innerHTML="<h1 style='color:white'>🔒 Scan to unlock</h1>";
+}
+</script>
+
+</body>
+</html>
